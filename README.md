@@ -11,6 +11,8 @@ flutter run
 
 ## Download the APK
 
-Every push to `main` builds an APK. Open the **Actions** tab, choose the latest **Build APK** run and download `hatch-apk-<number>` under *Artifacts*.
+Get the newest build from [Releases](https://github.com/hieuhoa-dev/widget-flutter/releases/latest), or directly: [hatch.apk](https://github.com/hieuhoa-dev/widget-flutter/releases/latest/download/hatch.apk).
+
+Every push to `main` that passes the checks publishes a new release.
 
 The APK is signed with a debug key that differs per build, so uninstall the previous version before installing a new one.

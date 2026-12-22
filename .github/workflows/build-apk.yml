@@ -46,3 +46,33 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    needs: apk
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: hatch-apk-${{ github.run_number }}
+
+      # The asset name stays the same so releases/latest/download/hatch.apk
+      # always points at the newest build.
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -nE 's/^version: *([^+ ]+).*/\1/p' pubspec.yaml)
+          tag="v${version}-${GITHUB_RUN_NUMBER}"
+          mv app-release.apk hatch.apk
+          gh release create "$tag" hatch.apk \
+            --target "$GITHUB_SHA" \
+            --title "Hatch $version (build $GITHUB_RUN_NUMBER)" \
+            --notes "Test build signed with a debug key. Uninstall the previous version before installing." \
+            --generate-notes \
+            --latest
