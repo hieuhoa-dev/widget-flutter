@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hatch_widget_description">A Hatch widget</string>
+    <string name="hatch_widget_small">Small, 2 × 2</string>
+    <string name="hatch_widget_medium">Medium, 4 × 2</string>
+    <string name="hatch_widget_large">Large, 4 × 4</string>
+    <string name="hatch_empty_caps">Hatch</string>
+    <string name="hatch_empty_title">Nothing here yet</string>
+    <string name="hatch_empty_aside">Tap to place a widget</string>
+</resources>
